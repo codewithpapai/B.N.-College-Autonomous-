@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.N. College (Autonomous)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    <link rel="icon" type="image/x-icon" href="Assets/bn-college-logo.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="college-logo">
+                <img src="Assets/bn-college-logo.png" alt="B.N. College Logo">
+            </div>
+            <h1>B.N. COLLEGE (AUTONOMOUS)</h1>
+            <h2>BCA Department - Student Attendance Portal</h2>
+        </header>
+        <div class="form-container">
+            <div class="form-section">
+                <h3 class="form-title"><i class="fas fa-cog"></i> Configuration</h3>
+                
+                <div class="form-group">
+                    <label for="semester" class="required"><i class="fas fa-graduation-cap"></i>Select Semester</label>
+                    <select id="semester">
+                        <option value="">-- Select Semester --</option>
+                        <option value="1">Semester 1</option>
+                        <option value="2">Semester 2</option>
+                        <option value="3">Semester 3</option>
+                        <option value="4">Semester 4</option>
+                        <option value="5">Semester 5</option>
+                        <option value="6">Semester 6</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="subject" class="required"><i class="fas fa-book"></i>Select Subject</label>
+                    <select id="subject">
+                        <option value="">-- Select Subject --</option>
+                        <!-- Subjects will be populated based on semester selection -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="attendance-date" class="required"><i class="fas fa-calendar-alt"></i>Attendance Date</label>
+                    <input type="date" id="attendance-date">
+                </div>
+                <div class="form-group">
+                    <label for="topic"><i class="fas fa-chalkboard"></i>Today's Topic</label>
+                    <input type="text" id="topic" placeholder="Enter today's lecture topic">
+                </div>
+            </div>
+            <div class="form-section">
+                <h3 class="form-title"><i class="fas fa-users"></i> Student Attendance</h3>
+                
+                <div class="form-group">
+                    <label>Mark Student Attendance</label>
+                    <div class="student-list" id="student-list">
+                        <!-- Student list will be populated here -->
+                    </div>
+                </div>
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="stat-value" id="total-students">0</div>
+                        <div class="stat-label">Total Students</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="present-count">0</div>
+                        <div class="stat-label">Present</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="absent-count">0</div>
+                        <div class="stat-label">Absent</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="action-buttons">
+            <button class="btn btn-primary" id="save-btn">
+                <i class="fas fa-save"></i> Save Attendance
+            </button>
+            <button class="btn btn-success" id="generate-pdf">
+                <i class="fas fa-file-pdf"></i> Generate PDF
+            </button>
+            <button class="btn btn-danger" id="reset-btn">
+                <i class="fas fa-redo"></i> Reset Form
+            </button>
+            <button class="btn btn-secondary" id="view-reports">
+                <i class="fas fa-history"></i> View Reports
+            </button>
+        </div>
+        <div class="reports-section" id="reports-section">
+            <div class="reports-header">
+                <h3 class="form-title"><i class="fas fa-file-alt"></i> Attendance Reports</h3>
+                <button class="btn btn-danger" id="close-reports">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+            
+            <table class="reports-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Semester</th>
+                        <th>Subject</th>
+                        <th>Present</th>
+                        <th>Absent</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="reports-table-body">
+                    <!-- Reports will be populated here -->
+                </tbody>
+            </table>
+            
+            <div class="pagination" id="reports-pagination">
+                <!-- Pagination buttons will be added here -->
+            </div>
+        </div>
+    </div>
+    <!-- Save Confirmation Modal -->
+    <div class="modal" id="save-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Save Attendance</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to save this attendance record?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" id="cancel-save">Cancel</button>
+                <button class="btn btn-success" id="confirm-save">Save</button>
+            </div>
+        </div>
+    </div>
+    <!-- PDF Generation Modal -->
+    <div class="modal" id="pdf-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Generate PDF</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Your attendance report PDF is ready. Would you like to download it now?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" id="cancel-pdf">Cancel</button>
+                <button class="btn btn-success" id="confirm-pdf">Download PDF</button>
+            </div>
+        </div>
+    </div>
+    <!-- Success Modal -->
+    <div class="modal" id="success-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Success</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="success-message">Operation completed successfully!</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-success" id="ok-success">OK</button>
+            </div>
+        </div>
+    </div>
+    <!-- Reset Confirmation Modal -->
+    <div class="modal" id="reset-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Reset Form</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to reset the form? All unsaved data will be lost.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" id="cancel-reset">Cancel</button>
+                <button class="btn btn-success" id="confirm-reset">Reset</button>
+            </div>
+        </div>
+    </div>
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="delete-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Delete Record</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this attendance record?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" id="cancel-delete">Cancel</button>
+                <button class="btn btn-success" id="confirm-delete">Delete</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
